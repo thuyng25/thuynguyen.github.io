@@ -699,3 +699,189 @@ p {
     align-items: center;
   }
 }
+/* TYPOGRAPHY & READABILITY */
+
+:root {
+  --cream: #FCFAF5;
+  --paper: #FFFDF9;
+  --ink: #302820;
+  --muted: #453B32;
+  --rose-ink: #865B54;
+  --line: #D9D0C5;
+  --max-width: 1120px;
+
+  --serif: 'Playfair Display', Georgia, serif;
+  --mono: 'DM Sans', Arial, sans-serif;
+  --handwriting: 'Kalam', cursive;
+}
+
+body {
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+h2 {
+  font-family: var(--handwriting);
+}
+
+p {
+  color: var(--muted);
+}
+
+/* FIX HERO ALIGNMENT */
+
+.intro {
+  padding: 70px 0;
+}
+
+.intro-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.intro-heading {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.intro-heading h1 {
+  font-size: clamp(38px, 4.5vw, 60px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  max-width: 15ch;
+}
+
+.intro-description {
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 48ch;
+  color: #453B32;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #453B32;
+}
+
+/* BUTTON ALIGNMENT */
+
+.letter-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 0;
+  margin-top: 26px;
+  border: none;
+}
+
+.button {
+  background: #372B25;
+  color: #FFFDF9;
+  border: 1px solid #372B25;
+  border-radius: 4px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.text-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: #453B32;
+}
+
+/* SCRAPBOOK PANEL */
+
+.scrapbook-board {
+  min-height: 340px;
+  display: grid;
+  place-items: center;
+  padding: 35px 25px;
+  background-color: #F5EFE5;
+  background-image: radial-gradient(
+    #876B56 3.5px,
+    transparent 4.5px
+  );
+  background-size: 42px 42px;
+  border: 1px solid #D9D0C5;
+}
+
+.scrapbook-note {
+  width: min(100%, 280px);
+  padding: 28px 24px;
+  background: #FFFDF9;
+  position: relative;
+  transform: rotate(-3deg);
+  box-shadow: 3px 6px 15px #372B2520;
+}
+
+.scrapbook-note::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 35%;
+  width: 30%;
+  height: 25px;
+  transform: rotate(5deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #D7E2CA 0 8px,
+    #EDF1E7 8px 16px
+  );
+}
+
+.handwritten {
+  font-family: var(--handwriting);
+  font-size: 24px;
+  color: #865B54;
+  margin: 0 0 12px;
+}
+
+.scrapbook-note h3 {
+  font-size: 27px;
+  line-height: 1.25;
+}
+
+.scrapbook-note p:not(.handwritten) {
+  font-size: 14px;
+  color: #453B32;
+}
+
+.scrapbook-note hr {
+  border: none;
+  border-top: 1px solid #D9D0C5;
+  margin: 16px 0;
+}
+
+/* MOBILE ALIGNMENT */
+
+@media (max-width: 800px) {
+
+  .intro-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .intro {
+    padding: 42px 0;
+  }
+
+  .intro-heading h1 {
+    font-size: 42px;
+  }
+
+  .scrapbook-board {
+    min-height: 280px;
+  }
+
+}
